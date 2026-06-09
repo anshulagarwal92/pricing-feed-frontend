@@ -10,7 +10,8 @@ import { MatInputModule } from '@angular/material/input';
 	selector: 'app-search',
 	standalone: true,
 	imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule],
-	templateUrl: './search.component.html'
+	templateUrl: './search.component.html',
+	styleUrls: ['./search.component.scss']
 })
 export class SearchComponent {
 	private fb = inject(FormBuilder);

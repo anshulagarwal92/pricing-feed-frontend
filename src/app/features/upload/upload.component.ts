@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, EventEmitter, inject, Output } from '@angular/core';
 import { UploadService } from '../../core/services/upload.service';
 import { MatCardModule } from '@angular/material/card';
 
@@ -6,12 +6,15 @@ import { MatCardModule } from '@angular/material/card';
   selector: 'app-upload',
   standalone: true,
   imports: [MatCardModule],
-  templateUrl: './upload.component.html'
+  templateUrl: './upload.component.html',
+	styleUrls: ['./upload.component.scss']
 })
 export class UploadComponent {
   private uploadService =
     inject(UploadService);
   file!: File;
+	@Output()
+	uploadSuccess = new EventEmitter<any>();
 
   onFileSelected(event: Event) {
     const input =
@@ -25,8 +28,10 @@ export class UploadComponent {
     this.uploadService
       .upload(this.file)
       .subscribe({
-        next: () =>
+        next: () =>{          
+          this.uploadSuccess.emit();
           alert('Upload Successful')
+        }
       });
   }
 }

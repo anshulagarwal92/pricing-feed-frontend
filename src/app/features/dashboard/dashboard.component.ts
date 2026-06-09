@@ -3,6 +3,8 @@ import { PricingService } from "../../core/services/pricing.service";
 import { PricingGridComponent } from "../pricing-grid/pricing-grid.component";
 import { SearchComponent } from "../search/search.component";
 import { UploadComponent } from "../upload/upload.component";
+import { MatIconModule } from "@angular/material/icon";
+import { environment } from "../../../environments/environment.production";
 
 @Component({
   selector: 'app-dashboard',
@@ -11,6 +13,7 @@ import { UploadComponent } from "../upload/upload.component";
     UploadComponent,
     SearchComponent,
     PricingGridComponent,
+	MatIconModule
   ],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss']
@@ -22,7 +25,7 @@ export class DashboardComponent implements OnInit {
 
 	currentPage = 1;
 
-	pageSize = 5;
+	pageSize = environment.pageSize || 10;
 
 	totalPages = 1;
 	formValue = {};
@@ -31,12 +34,11 @@ export class DashboardComponent implements OnInit {
 		private pricingService: PricingService,private cdr: ChangeDetectorRef
 	) { }
 
-	ngOnInit() {console.log('Dashboard Init');
+	ngOnInit() {
 		this.loadData();
 	}
 
 	loadData() {
-		console.log('Load Data Called');
 		this.pricingService
 			.getPricing(
 				this.currentPage,
@@ -45,9 +47,9 @@ export class DashboardComponent implements OnInit {
 			)
 			.subscribe({
 				next: (response) => {
-						this.pricingRecords.set(
-							response.records
-						);
+					this.pricingRecords.set(
+						response.records
+					);
 					this.totalPages =
 						Math.ceil(response.totalCount/this.pageSize);
 				},
@@ -56,6 +58,10 @@ export class DashboardComponent implements OnInit {
 					console.error(err);
 				}
 			});
+	}
+
+	onUploadSuccess(event: any) {
+		this.loadData();
 	}
 
 	nextPage() {

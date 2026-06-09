@@ -1,0 +1,9 @@
+.search-form {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+
+    .search-field {
+        flex: 1;
+    }
+}

@@ -1,7 +1,15 @@
 <mat-card>
-	<h2>Upload Pricing Feed</h2>
-	<input type="file" accept=".csv" (change)="onFileSelected($event)">
-	<button mat-raised-button color="primary" (click)="upload()">
-		Upload
-	</button>
+	<mat-card-header>
+		<mat-card-title>
+			Upload Pricing Feed
+		</mat-card-title>
+	</mat-card-header>
+	<mat-card-content>
+		<div class="upload-container">
+			<input type="file" accept=".csv" (change)="onFileSelected($event)">
+			<button mat-raised-button color="primary" (click)="upload()">
+				Upload
+			</button>
+		</div>
+	</mat-card-content>
 </mat-card>

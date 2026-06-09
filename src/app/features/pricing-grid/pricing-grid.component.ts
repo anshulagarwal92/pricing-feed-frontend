@@ -15,7 +15,8 @@ import { PricingService } from '../../core/services/pricing.service';
 	selector: 'app-pricing-grid',
 	standalone: true,
 	imports: [AgGridAngular],
-	templateUrl: './pricing-grid.component.html'
+	templateUrl: './pricing-grid.component.html',
+	styleUrls: ['./pricing-grid.component.scss']
 })
 export class PricingGridComponent {
 

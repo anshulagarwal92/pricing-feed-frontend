@@ -1,0 +1,16 @@
+.dashboard-container {
+    padding: 24px;
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+        margin-top: 20px;
+
+        button {
+            display: flex;
+            align-items: center;
+        }
+    }
+}

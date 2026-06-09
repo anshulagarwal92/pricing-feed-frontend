@@ -6,7 +6,7 @@ import {
 import {
   HttpClient
 } from '@angular/common/http';
-import { environment } from '../../../environments/environment.production';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'

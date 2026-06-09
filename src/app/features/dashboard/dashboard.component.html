@@ -1,18 +1,27 @@
-<div class="container">
-  <app-upload />
+<div class="dashboard-container">
+  <app-upload (uploadSuccess)="onUploadSuccess($event)"/>
   <app-search (dataLoaded)="onSearchLoad($event)"/>
   <app-pricing-grid [rowData]="pricingRecords()">
   </app-pricing-grid>
   <div class="pagination">
-    <button [disabled]="currentPage<=1" (click)="previousPage()">
+    <button
+      mat-stroked-button
+      color="primary"
+      [disabled]="currentPage <= 1"
+      (click)="previousPage()">
+      <mat-icon>chevron_left</mat-icon>
       Previous
     </button>
-    <span>
-      Page {{currentPage}}
+    <span class="page-info">
+      Page {{currentPage}} of {{totalPages}}
     </span>
-    <button [disabled]="currentPage>=totalPages" (click)="nextPage()">
+    <button
+      mat-stroked-button
+      color="primary"
+      [disabled]="currentPage >= totalPages"
+      (click)="nextPage()">
       Next
+      <mat-icon>chevron_right</mat-icon>
     </button>
   </div>
-
 </div>
