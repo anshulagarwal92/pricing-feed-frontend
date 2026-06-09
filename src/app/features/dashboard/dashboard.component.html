@@ -1,0 +1,18 @@
+<div class="container">
+  <app-upload />
+  <app-search (dataLoaded)="onSearchLoad($event)"/>
+  <app-pricing-grid [rowData]="pricingRecords()">
+  </app-pricing-grid>
+  <div class="pagination">
+    <button [disabled]="currentPage<=1" (click)="previousPage()">
+      Previous
+    </button>
+    <span>
+      Page {{currentPage}}
+    </span>
+    <button [disabled]="currentPage>=totalPages" (click)="nextPage()">
+      Next
+    </button>
+  </div>
+
+</div>

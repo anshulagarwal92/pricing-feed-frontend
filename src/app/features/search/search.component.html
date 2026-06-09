@@ -1,0 +1,11 @@
+<form [formGroup]="form" (ngSubmit)="search()">
+  <mat-form-field appearance="outline">
+    <mat-label>
+      Search
+    </mat-label>
+    <input matInput placeholder="Store ID, SKU or Product Name" formControlName="search">
+  </mat-form-field>
+  <button type="submit" mat-raised-button color="primary">
+    Search
+  </button>
+</form>
