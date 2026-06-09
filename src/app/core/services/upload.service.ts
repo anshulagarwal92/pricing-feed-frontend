@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../environments/environment.production';
 
 @Injectable({
   providedIn: 'root'
@@ -15,7 +16,7 @@ export class UploadService {
     formData.append('file', file);
 
     return this.http.post(
-      'http://localhost:3000/api/upload',
+      `${environment.apiUrl}/upload`,
       formData
     );
   }

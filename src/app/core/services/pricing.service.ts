@@ -6,6 +6,7 @@ import {
 import {
   HttpClient
 } from '@angular/common/http';
+import { environment } from '../../../environments/environment.production';
 
 @Injectable({
   providedIn: 'root'
@@ -22,7 +23,7 @@ export class PricingService {
   ) {
 
     return this.http.get<any>(
-      'http://localhost:3000/api/pricing',
+      `${environment.apiUrl}/pricing`,
       {
         params: {
           page,
@@ -38,7 +39,7 @@ export class PricingService {
     payload: any
   ) {
     return this.http.put(
-      `http://localhost:3000/api/pricing/${id}`,
+      `${environment.apiUrl}/pricing/${id}`,
       payload
     );
   }
